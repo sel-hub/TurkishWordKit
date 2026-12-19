@@ -1,5 +1,8 @@
 # TurkishWordKit
 
+[![NuGet sürümü](https://img.shields.io/nuget/v/TurkishWordKit.svg)](https://www.nuget.org/packages/TurkishWordKit/)
+[![NuGet indirme sayısı](https://img.shields.io/nuget/dt/TurkishWordKit.svg)](https://www.nuget.org/packages/TurkishWordKit/)
+
 [English](README.md) · Türkçe · 0.1.0 · [MIT](LICENSE) · [GitHub](https://github.com/sel-hub/TurkishWordKit)
 
 TurkishWordKit, C# ve Unity projelerinde Türkçe metinleri işlemek ve kelime oyunlarının kurallarını denetlemek için kullanılan bir .NET Standard 2.0 kütüphanesidir. Çevrimdışı çalışır. Çalışma zamanında UnityEngine veya ek NuGet paketi gerektirmez.
@@ -16,7 +19,24 @@ bool accepted = TurkishAlphabet.ContainsOnlyLetters(guess)
 
 **Kelime listesini siz sağlarsınız.** Örneğin `zzzz` yalnızca Türkçe harflerden oluşur. Yukarıdaki listede bulunmadığı için oyunda kabul edilmez. Kütüphane sözlük verisi içermez.
 
-## Kaynak koddan kurulum
+## NuGet ile kurulum
+
+Uygulamanızın `.csproj` dosyasının bulunduğu klasörde aşağıdaki komutu çalıştırarak [NuGet.org üzerinden TurkishWordKit 0.1.0](https://www.nuget.org/packages/TurkishWordKit/0.1.0) paketini kurun.
+
+```sh
+dotnet add package TurkishWordKit --version 0.1.0
+```
+
+C# dosyanızın başına `using TurkishWordKit;` ekleyin.
+
+## GitHub Releases üzerinden Unity kurulumu
+
+1. [v0.1.0 sürüm sayfasını](https://github.com/sel-hub/TurkishWordKit/releases/tag/v0.1.0) açın. **Assets** bölümünden [TurkishWordKit-v0.1.0-Unity.zip](https://github.com/sel-hub/TurkishWordKit/releases/download/v0.1.0/TurkishWordKit-v0.1.0-Unity.zip) dosyasını indirip arşivi çıkarın.
+2. Unity projenizde `Assets/Plugins/` klasörü yoksa oluşturun. `TurkishWordKit.dll` dosyasını bu klasöre kopyalayın. Kod tamamlama sırasında açıklamaları görmek için `TurkishWordKit.xml` dosyasını da DLL’in yanına koyun.
+3. Unity’nin dosyaları içe aktarmasını bekleyin. .NET Standard 2.0 destekleyen bir API uyumluluk düzeyi seçin ve [eklenti denetçisinde](https://docs.unity3d.com/6000.0/Documentation/Manual/plug-ins-managed.html) hedef platformlarınızı kontrol edin.
+4. Bir betiğin başına `using TurkishWordKit;` ekleyin ve `Start()` içinde `UnityEngine.Debug.Log(TurkishText.ToUpper("ışık"));` çağrısını yapın. Play’e bastığınızda Console’da `IŞIK` görmelisiniz.
+
+## Kaynak koddan derleme (isteğe bağlı)
 
 Depo kökünde .NET 10 SDK ile aşağıdaki komutları çalıştırın. Testler ve örnek uygulama .NET 10 çalışma zamanını kullanır. İlk geri yüklemede derleme ve test paketlerini indirmek gerekebilir.
 
@@ -83,11 +103,9 @@ dotnet run --project examples/TurkishWordKit.Demo -c Release --no-build
 dotnet run --project examples/TurkishWordKit.Demo -c Release --no-build -- words.txt IŞIK kışlaı
 ```
 
-## Unity
+## Unity’de kelime listesi kullanımı
 
-1. Yukarıdaki Release derlemesinden `src/TurkishWordKit/bin/Release/netstandard2.0/TurkishWordKit.dll` dosyasını Unity projenizin `Assets/Plugins/` klasörüne kopyalayın. Kod tamamlama açıklamaları için aynı adlı XML dosyasını da ekleyebilirsiniz.
-2. .NET Standard 2.0 destekleyen bir API uyumluluk düzeyi seçin. DLL için eklenti denetçisinde hedef platformlarınızı kontrol edin. [Unity yönetilen eklenti kılavuzu](https://docs.unity3d.com/6000.0/Documentation/Manual/plug-ins-managed.html) kurulum ayrıntılarını açıklar.
-3. UTF-8 kelime listenizi `.txt` olarak Assets içine aktarın. `wordList` adlı bir `TextAsset` alanına bu dosyayı atayın. Başlangıçta `var check = new WordCheck(wordList.text);` ile sözlüğü bir kez yükleyin. Her tahminde `check.Accept(guess)` çağırın.
+UTF-8 kelime listenizi `.txt` olarak Assets içine aktarın. `wordList` adlı bir `TextAsset` alanına bu dosyayı atayın. Başlangıçta `var check = new WordCheck(wordList.text);` ile sözlüğü bir kez yükleyin. Her tahminde `check.Accept(guess)` çağırın.
 
 ```csharp
 using TurkishWordKit;
