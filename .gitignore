@@ -10,6 +10,18 @@
 *.userosscache
 *.sln.docstates
 *.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.dll
+/.idea/
+/.vscode/
+/.DS_Store
+Thumbs.db
+
+# Local dictionary used by the README examples
+/words.txt
 
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
